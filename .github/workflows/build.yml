@@ -13,7 +13,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Extract project files
-        run: unzip -o Ceksaku-Android.zip
+        run: python3 setup_project.txt
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
@@ -27,11 +27,10 @@ jobs:
           gradle-version: '8.9'
 
       - name: Build Debug APK
-        working-directory: Ceksaku
         run: gradle assembleDebug --no-daemon
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: Ceksaku-debug-apk
-          path: Ceksaku/app/build/outputs/apk/debug/app-debug.apk
+          path: app/build/outputs/apk/debug/app-debug.apk
